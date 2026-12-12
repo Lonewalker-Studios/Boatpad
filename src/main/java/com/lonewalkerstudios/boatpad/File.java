@@ -9,5 +9,5 @@ public class File {
         main.textArea.setText("");
         main.window.setTitle("New - " + main.title);
     }
-    
+
 }

@@ -1,12 +1,19 @@
 plugins {
     id 'java'
+    id 'application'
+    id 'org.panteleyev.jpackageplugin' version '2.1.1'
 }
 
-group = 'com.lonewalkerstudios.boatpad'
-version = '1.0-SNAPSHOT'
+group = 'com.lonewalkerstudios.Boatpad'
+version = '1.0.0'
 
 repositories {
     mavenCentral()
+}
+
+application {
+
+    mainClass = 'com.lonewalkerstudios.boatpad.Main'
 }
 
 dependencies {
@@ -17,4 +24,38 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+
+tasks.register('copyDependencies', Copy) {
+    from configurations.runtimeClasspath
+    into "${layout.buildDirectory.get()}/jpackage-input"
+}
+
+tasks.register('copyJar', Copy) {
+    dependsOn jar
+    from jar.archiveFile
+    into "${layout.buildDirectory.get()}/jpackage-input"
+}
+
+
+jpackage {
+    dependsOn 'build', 'copyDependencies', 'copyJar'
+
+    appName = 'Boatpad'
+    appVersion = project.version.toString()
+    vendor = 'Lonewalker Studios'
+    mainJar = jar.archiveFileName.get()
+    mainClass = application.mainClass.get()
+
+    input = layout.buildDirectory.dir('jpackage-input')
+    destination = layout.buildDirectory.dir('dist')
+
+
+    type = org.panteleyev.jpackage.ImageType.APP_IMAGE
+
+    windows {
+        winConsole = false
+        icon = layout.projectDirectory.file('src/main/resources/icon.ico')
+    }
 }

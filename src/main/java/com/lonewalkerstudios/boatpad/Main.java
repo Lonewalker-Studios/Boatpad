@@ -1,15 +1,17 @@
 package com.lonewalkerstudios.boatpad;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 import java.net.*;
 
-public class Main {
+public class Main implements ActionListener {
     JFrame window;
     JTextArea textArea;
     JScrollPane scrollPane;
     JMenuBar menuBar;
     JMenu menuFile, menuEdit, menuFormat, menuColor;
     JMenuItem itemNew, itemOpen, itemSave, itemSaveAs, itemQuit;
+    File file = new File(this);
     String title = "Boatpad";
     int width = 800;
     int height = 600;
@@ -54,6 +56,8 @@ public void createMenuBar(){
 }
 public void createFileMenu(){
         itemNew = new JMenuItem("New");
+        itemNew.addActionListener(this);
+        itemNew.setActionCommand("New");
         menuFile.add(itemNew);
     itemOpen = new JMenuItem("Open");
     menuFile.add(itemOpen);
@@ -61,5 +65,17 @@ public void createFileMenu(){
     menuFile.add(itemSave);
     itemSaveAs = new JMenuItem("Save As");
     menuFile.add(itemSaveAs);
+    itemQuit = new JMenuItem("Quit");
+    menuFile.add(itemQuit);
 }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String command = e.getActionCommand();
+        switch(command){
+            case "New":
+               file.newFile();
+               break;
+        }
+    }
 }

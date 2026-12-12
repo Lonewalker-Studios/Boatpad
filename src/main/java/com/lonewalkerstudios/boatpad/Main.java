@@ -8,7 +8,8 @@ public class Main {
     JTextArea textArea;
     JScrollPane scrollPane;
     JMenuBar menuBar;
-    JMenu menuFile;
+    JMenu menuFile, menuEdit, menuFormat, menuColor;
+    JMenuItem itemNew, itemOpen, itemSave, itemSaveAs, itemQuit;
     String title = "Boatpad";
     int width = 800;
     int height = 600;
@@ -20,6 +21,7 @@ public Main(){
     createWindow();
     createTextArea();
     createMenuBar();
+    createFileMenu();
     window.setVisible(true);
 }
 public void createWindow(){
@@ -42,6 +44,22 @@ public void createMenuBar(){
     menuBar = new JMenuBar();
     window.setJMenuBar(menuBar);
     menuFile = new JMenu("File");
+    menuEdit = new JMenu("Edit");
+    menuFormat = new JMenu("Format");
+    menuColor = new JMenu("Color");
     menuBar.add(menuFile);
+    menuBar.add(menuEdit);
+    menuBar.add(menuFormat);
+    menuBar.add(menuColor);
+}
+public void createFileMenu(){
+        itemNew = new JMenuItem("New");
+        menuFile.add(itemNew);
+    itemOpen = new JMenuItem("Open");
+    menuFile.add(itemOpen);
+    itemSave = new JMenuItem("Save");
+    menuFile.add(itemSave);
+    itemSaveAs = new JMenuItem("Save As");
+    menuFile.add(itemSaveAs);
 }
 }
